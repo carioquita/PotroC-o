@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 12/11/2026 às 05:11
+-- Tempo de geração: 29/11/2026 às 23:50
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.2.12
 
@@ -43,12 +43,20 @@ CREATE TABLE `agendamento` (
 --
 
 INSERT INTO `agendamento` (`codAgendamento`, `data`, `horario`, `status`, `observacoes`, `codCli`, `codpet`, `codFun`) VALUES
-(1, '2026-11-12', '09:00:00', 'Pendente', 'Banho e escovação.', 4, 1, 2),
-(2, '2026-11-12', '10:30:00', 'Confirmado', 'Tosa higiênica.', 4, 2, 2),
-(3, '2026-11-13', '09:30:00', 'Pendente', 'Banho completo.', 5, 3, 2),
+(1, '2026-11-12', '09:00:00', 'Confirmado', 'Banho e escovação.', 4, 1, 2),
+(2, '2026-11-12', '10:30:00', 'Cancelado', 'Tosa higiênica.', 4, 2, 2),
+(3, '2026-11-13', '09:30:00', 'Cancelado', 'Banho completo.', 5, 3, 2),
 (4, '2026-11-13', '11:00:00', 'Confirmado', 'Corte de unhas.', 5, 4, 3),
 (5, '2026-11-14', '10:00:00', 'Pendente', 'Corte de unhas.', 6, 5, 1),
-(6, '2026-11-14', '14:00:00', 'Confirmado', 'Limpeza de ouvidos.', 6, 6, 3);
+(6, '2026-11-14', '14:00:00', 'Confirmado', 'Limpeza de ouvidos.', 6, 6, 3),
+(7, '2026-11-27', '10:30:00', 'Pendente', NULL, 4, 2, NULL),
+(8, '2026-11-13', '18:00:00', 'Confirmado', NULL, 5, 4, 1),
+(9, '2026-11-16', '13:00:00', 'Confirmado', NULL, 6, 5, 3),
+(10, '2026-11-16', '08:00:00', 'Pendente', 'tftftft', 5, 3, 2),
+(11, '2026-11-14', '09:30:00', 'Pendente', NULL, 8, 8, NULL),
+(12, '2026-11-16', '16:30:00', 'Confirmado', 'Banho para o gato mais lindo do mundo', 9, 10, 1),
+(13, '2026-11-14', '10:00:00', 'Confirmado', 'Vacinação', 10, 11, 5),
+(14, '2026-11-14', '09:30:00', 'Confirmado', 'njnjnjnnjnj', 11, 12, 5);
 
 -- --------------------------------------------------------
 
@@ -102,15 +110,7 @@ INSERT INTO `categoria_produto` (`codCategoria`, `nome`, `descricao`, `ativo`) V
 (5, 'Acessórios', 'Coleiras, guias, peitorais e acessórios.', 1),
 (6, 'Camas e conforto', 'Caminhas, almofadas e cobertores.', 1),
 (7, 'Saúde e cuidados', 'Produtos para cuidados gerais dos animais.', 1),
-(8, 'Transporte', 'Caixas, bolsas e acessórios para transporte.', 1),
-(9, 'Rações', 'Alimentos para cães, gatos e outros animais.', 1),
-(10, 'Petiscos', 'Biscoitos, snacks e recompensas para pets.', 1),
-(11, 'Brinquedos', 'Brinquedos para diversão e enriquecimento animal.', 1),
-(12, 'Higiene', 'Shampoos, condicionadores e produtos de higiene.', 1),
-(13, 'Acessórios', 'Coleiras, guias, peitorais e acessórios.', 1),
-(14, 'Camas e conforto', 'Caminhas, almofadas e cobertores.', 1),
-(15, 'Saúde e cuidados', 'Produtos para cuidados gerais dos animais.', 1),
-(16, 'Transporte', 'Caixas, bolsas e acessórios para transporte.', 1);
+(8, 'Transporte', 'Caixas, bolsas e acessórios para transporte.', 1);
 
 -- --------------------------------------------------------
 
@@ -127,18 +127,23 @@ CREATE TABLE `cliente` (
   `cpf` varchar(14) DEFAULT NULL,
   `cidade` varchar(80) DEFAULT NULL,
   `datanasc` date DEFAULT NULL,
-  `endereco` varchar(150) DEFAULT NULL
+  `endereco` varchar(150) DEFAULT NULL,
+  `status` varchar(10) NOT NULL DEFAULT 'Ativo'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Despejando dados para a tabela `cliente`
 --
 
-INSERT INTO `cliente` (`codCli`, `nome`, `email`, `telefone`, `rg`, `cpf`, `cidade`, `datanasc`, `endereco`) VALUES
-(4, 'Ana Oliveira', 'ana@email.com', '(19) 99911-2233', NULL, '123.456.789-01', 'Mogi Guaçu', NULL, 'Rua das Flores, 120'),
-(5, 'Lucas Martins', 'lucas@email.com', '(19) 99922-3344', NULL, '234.567.890-12', 'Mogi Guaçu', NULL, 'Rua Primavera, 250'),
-(6, 'Beatriz Santos', 'beatriz@email.com', '(19) 99933-4455', NULL, '345.678.901-23', 'Mogi Guaçu', NULL, 'Rua das Acácias, 80'),
-(7, 'Potroquinho Rosa Calassara', 'potroquinho@gmail.com', '1999333888', '34567890987', '22744556799', 'Mogi Guaçu', '2009-07-03', 'Rua dos Potrocos - 81');
+INSERT INTO `cliente` (`codCli`, `nome`, `email`, `telefone`, `rg`, `cpf`, `cidade`, `datanasc`, `endereco`, `status`) VALUES
+(4, 'Ana Oliveira', 'ana@email.com', '(19) 99911-2233', '12345678911', '123.456.789-01', 'Mogi Guaçu', '1999-06-22', 'Rua das Flores, 120', 'Ativo'),
+(5, 'Lucas Martins', 'lucas@email.com', '(19) 99922-3344', NULL, '234.567.890-12', 'Mogi Guaçu', NULL, 'Rua Primavera, 250', 'Ativo'),
+(6, 'Beatriz Santos Lima', 'beatriz@email.com', '(19) 99933-4455', NULL, '345.678.901-23', 'Mogi Guaçu', NULL, 'Rua das Acácias, 80', 'Ativo'),
+(7, 'Potroquinho Rosa Calassara', 'potroquinho@gmail.com', '1999333888', '34567890987', '22744556799', 'Mogi Guaçu', '2009-07-03', 'Rua dos Potrocos - 81', 'Ativo'),
+(8, 'Potroquete Rosa Fais', 'potroqueteabacatudo@gmail.com', '1999123456', '1234567892', '28830738712', 'Mogi Mirim', '2009-07-03', 'Rua dos Potroquinhos - 123', 'Ativo'),
+(9, 'Manuela da Cunha', 'manuelacalassara@gmail.com', '19992291735', '123456789', '21477971700', 'Mogi Guaçu', '2013-12-19', 'Rua 67 - 42', 'Ativo'),
+(10, 'Fatima', 'fatimazinha@gmail.com', '19991231234', '123456789', '123456789', 'Jacarepaguá', '2026-11-13', 'Rua das Flores - 123', 'Ativo'),
+(11, 'Ana Laura', 'anaaura@gmail67.com', '1999123123', '123456789', '28837736622', 'Mogi Guaçu', '2009-10-17', 'Alto dos Ipês - 67', 'Ativo');
 
 -- --------------------------------------------------------
 
@@ -154,17 +159,58 @@ CREATE TABLE `funcionario` (
   `telefone` varchar(20) NOT NULL,
   `endereco` varchar(150) NOT NULL,
   `datanasc` date NOT NULL,
-  `cargo` varchar(60) NOT NULL DEFAULT 'Atendente'
+  `cargo` varchar(60) NOT NULL DEFAULT 'Atendente',
+  `status` varchar(10) NOT NULL DEFAULT 'Ativo'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Despejando dados para a tabela `funcionario`
 --
 
-INSERT INTO `funcionario` (`codFun`, `nome`, `rg`, `email`, `telefone`, `endereco`, `datanasc`, `cargo`) VALUES
-(1, 'Mariana Costa', '45.678.912-3', 'mariana@potrocao.com', '(19) 98811-2233', 'Rua das Palmeiras, 100', '1995-04-12', 'Atendente'),
-(2, 'Rafael Mendes', '34.567.891-2', 'rafael@potrocao.com', '(19) 98822-3344', 'Rua dos Ipês, 250', '1990-08-23', 'Tosador'),
-(3, 'Camila Ferreira', '23.456.789-1', 'camila@potrocao.com', '(19) 98833-4455', 'Rua das Acácias, 80', '1993-11-05', 'Veterinária');
+INSERT INTO `funcionario` (`codFun`, `nome`, `rg`, `email`, `telefone`, `endereco`, `datanasc`, `cargo`, `status`) VALUES
+(1, 'Mariana Costa', '45.678.912-3', 'mariana@potrocao.com', '(19) 98811-2233', 'Rua das Palmeiras, 100', '1995-04-12', 'Atendente', 'Ativo'),
+(2, 'Rafael Mendes', '34.567.891-2', 'rafael@potrocao.com', '(19) 98822-3344', 'Rua dos Ipês, 250', '1990-08-23', 'Tosador', 'Ativo'),
+(3, 'Camila Ferreiras', '23.456.789-1', 'camila@potrocao.com', '(19) 98833-4455', 'Rua das Acácias, 80', '2026-11-13', 'Veterinário', 'Ativo'),
+(5, 'Flamengo', '2121212121', 'flamengo@gmail.com', '21992121212121', 'Rua do Maraacanã 11', '2026-11-13', 'Gerente', 'Ativo'),
+(6, 'Que que tem no ovo do leão', '1234567891', 'láele@67.com', '123456789', 'Será que tem a Baleia', '2008-06-18', 'Banhista', 'Ativo');
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `movimentacao_estoque`
+--
+
+CREATE TABLE `movimentacao_estoque` (
+  `codMovimentacao` int(11) NOT NULL,
+  `codProduto` int(11) NOT NULL,
+  `tipo` varchar(10) NOT NULL,
+  `quantidade` int(10) UNSIGNED NOT NULL,
+  `estoqueAnterior` int(10) UNSIGNED NOT NULL,
+  `estoqueAtual` int(10) UNSIGNED NOT NULL,
+  `motivo` varchar(150) DEFAULT NULL,
+  `dataHora` datetime NOT NULL DEFAULT current_timestamp(),
+  `codFun` int(3) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `movimentacao_estoque`
+--
+
+INSERT INTO `movimentacao_estoque` (`codMovimentacao`, `codProduto`, `tipo`, `quantidade`, `estoqueAnterior`, `estoqueAtual`, `motivo`, `dataHora`, `codFun`) VALUES
+(1, 1, 'Entrada', 20, 0, 20, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL),
+(2, 2, 'Entrada', 15, 0, 15, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL),
+(3, 3, 'Entrada', 30, 0, 30, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL),
+(4, 4, 'Entrada', 25, 0, 25, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL),
+(5, 5, 'Entrada', 18, 0, 18, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL),
+(6, 6, 'Entrada', 22, 0, 22, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL),
+(7, 7, 'Entrada', 12, 0, 12, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL),
+(8, 8, 'Entrada', 16, 0, 16, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL),
+(9, 9, 'Entrada', 8, 0, 8, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL),
+(10, 10, 'Entrada', 14, 0, 14, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL),
+(11, 11, 'Entrada', 6, 0, 6, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL),
+(12, 12, 'Entrada', 9, 0, 9, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL),
+(13, 13, 'Entrada', 3, 0, 3, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL),
+(14, 14, 'Entrada', 1, 0, 1, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL);
 
 -- --------------------------------------------------------
 
@@ -177,20 +223,27 @@ CREATE TABLE `pet` (
   `nome` varchar(60) NOT NULL,
   `especie` varchar(60) NOT NULL,
   `raca` varchar(60) NOT NULL,
-  `codCli` int(3) NOT NULL
+  `codCli` int(3) NOT NULL,
+  `status` varchar(10) NOT NULL DEFAULT 'Ativo'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Despejando dados para a tabela `pet`
 --
 
-INSERT INTO `pet` (`codpet`, `nome`, `especie`, `raca`, `codCli`) VALUES
-(1, 'Mel', 'Cachorro', 'Golden Retriever', 4),
-(2, 'Mimi', 'Gato', 'Persa', 4),
-(3, 'Thor', 'Cachorro', 'Shih-tzu', 5),
-(4, 'Luna', 'Gato', 'Siamês', 5),
-(5, 'Bob', 'Cachorro', 'Labrador', 6),
-(6, 'Nina', 'Gato', 'Maine Coon', 6);
+INSERT INTO `pet` (`codpet`, `nome`, `especie`, `raca`, `codCli`, `status`) VALUES
+(1, 'Mel', 'Cachorro', 'Golden Retriever', 4, 'Ativo'),
+(2, 'Mimi', 'Gato', 'Persa', 4, 'Ativo'),
+(3, 'Thor', 'Cachorro', 'Shih-tzu', 5, 'Ativo'),
+(4, 'Luna', 'Gato', 'Siamês', 5, 'Ativo'),
+(5, 'Bob', 'Gato', 'Labrador', 6, 'Inativo'),
+(6, 'Nina', 'Gato', 'Maine Coon', 6, 'Inativo'),
+(7, 'Breno', 'Gato', 'Persa', 7, 'Ativo'),
+(8, 'Potromini', 'Gato', 'Persa', 8, 'Ativo'),
+(9, 'i', 'Gato', 'oi', 7, 'Ativo'),
+(10, 'Breno', 'Gato', 'Persa', 9, 'Ativo'),
+(11, 'Bebeluxuoso', 'Cachorro', 'Não sei', 10, 'Ativo'),
+(12, 'LáEle', 'Peixe', 'Não sei', 11, 'Ativo');
 
 -- --------------------------------------------------------
 
@@ -224,7 +277,9 @@ INSERT INTO `produto` (`codProduto`, `nome`, `descricao`, `preco`, `quantidadeEs
 (9, 'Caminha Confortável P', 'Caminha macia para animais pequenos.', 89.90, 8, 6, 1),
 (10, 'Escova para Pelos', 'Escova para cuidados com a pelagem.', 21.90, 14, 7, 1),
 (11, 'Caixa de Transporte P', 'Caixa para transporte seguro de animais pequenos.', 119.90, 6, 8, 1),
-(12, 'Bolsa de Transporte Pet', 'Bolsa confortável para transporte de pets.', 99.90, 9, 8, 1);
+(12, 'Bolsa de Transporte Pet', 'Bolsa confortável para transporte de pets.', 99.90, 9, 8, 1),
+(13, 'esse', 'legal', 8.00, 3, 6, 0),
+(14, 'SEI LÁ MEOOO', 'LEGAL', 1.00, 1, 5, 1);
 
 -- --------------------------------------------------------
 
@@ -295,6 +350,14 @@ ALTER TABLE `funcionario`
   ADD PRIMARY KEY (`codFun`);
 
 --
+-- Índices de tabela `movimentacao_estoque`
+--
+ALTER TABLE `movimentacao_estoque`
+  ADD PRIMARY KEY (`codMovimentacao`),
+  ADD KEY `fk_mov_produto` (`codProduto`),
+  ADD KEY `fk_mov_funcionario` (`codFun`);
+
+--
 -- Índices de tabela `pet`
 --
 ALTER TABLE `pet`
@@ -322,7 +385,7 @@ ALTER TABLE `servico`
 -- AUTO_INCREMENT de tabela `agendamento`
 --
 ALTER TABLE `agendamento`
-  MODIFY `codAgendamento` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `codAgendamento` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT de tabela `agendamento_servico`
@@ -334,31 +397,37 @@ ALTER TABLE `agendamento_servico`
 -- AUTO_INCREMENT de tabela `categoria_produto`
 --
 ALTER TABLE `categoria_produto`
-  MODIFY `codCategoria` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `codCategoria` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT de tabela `cliente`
 --
 ALTER TABLE `cliente`
-  MODIFY `codCli` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `codCli` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT de tabela `funcionario`
 --
 ALTER TABLE `funcionario`
-  MODIFY `codFun` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `codFun` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT de tabela `movimentacao_estoque`
+--
+ALTER TABLE `movimentacao_estoque`
+  MODIFY `codMovimentacao` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT de tabela `pet`
 --
 ALTER TABLE `pet`
-  MODIFY `codpet` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `codpet` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT de tabela `produto`
 --
 ALTER TABLE `produto`
-  MODIFY `codProduto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `codProduto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT de tabela `servico`
@@ -384,6 +453,13 @@ ALTER TABLE `agendamento`
 ALTER TABLE `agendamento_servico`
   ADD CONSTRAINT `FK_AS_AGENDAMENTO` FOREIGN KEY (`codAgendamento`) REFERENCES `agendamento` (`codAgendamento`),
   ADD CONSTRAINT `FK_AS_SERVICO` FOREIGN KEY (`codServico`) REFERENCES `servico` (`codServico`);
+
+--
+-- Restrições para tabelas `movimentacao_estoque`
+--
+ALTER TABLE `movimentacao_estoque`
+  ADD CONSTRAINT `fk_mov_funcionario` FOREIGN KEY (`codFun`) REFERENCES `funcionario` (`codFun`),
+  ADD CONSTRAINT `fk_mov_produto` FOREIGN KEY (`codProduto`) REFERENCES `produto` (`codProduto`);
 
 --
 -- Restrições para tabelas `pet`
