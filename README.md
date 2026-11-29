@@ -53,7 +53,7 @@ Com uma interface intuitiva e identidade visual própria, o PotroCão busca torn
 
 1. Baixe o arquivo `Potrocao.zip` e extraia numa pasta fora do OneDrive (por exemplo, `C:\Projetos`).
 2. Abra o XAMPP e inicie o **MySQL**.
-3. No phpMyAdmin, importe o arquivo `potrocao.sql` para criar o banco e as tabelas.
+3. No phpMyAdmin, crie um banco chamado `potrocao`, clique nele e importe o arquivo `potrocao.sql`.
 4. Abra o `PotroCao.slnx` no Visual Studio.
 5. Vá em **Compilação → Recompilar Solução**. Na primeira vez, o Visual Studio baixa sozinho o MySql.Data e o ClosedXML.
 6. Aperte **F5** para rodar.
