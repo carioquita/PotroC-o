@@ -139,11 +139,11 @@ INSERT INTO `cliente` (`codCli`, `nome`, `email`, `telefone`, `rg`, `cpf`, `cida
 (4, 'Ana Oliveira', 'ana@email.com', '(19) 99911-2233', '12345678911', '123.456.789-01', 'Mogi Guaçu', '1999-06-22', 'Rua das Flores, 120', 'Ativo'),
 (5, 'Lucas Martins', 'lucas@email.com', '(19) 99922-3344', NULL, '234.567.890-12', 'Mogi Guaçu', NULL, 'Rua Primavera, 250', 'Ativo'),
 (6, 'Beatriz Santos Lima', 'beatriz@email.com', '(19) 99933-4455', NULL, '345.678.901-23', 'Mogi Guaçu', NULL, 'Rua das Acácias, 80', 'Ativo'),
-(7, 'Potroquinho Rosa Calassara', 'potroquinho@gmail.com', '1999333888', '34567890987', '22744556799', 'Mogi Guaçu', '2009-07-03', 'Rua dos Potrocos - 81', 'Ativo'),
-(8, 'Potroquete Rosa Fais', 'potroqueteabacatudo@gmail.com', '1999123456', '1234567892', '28830738712', 'Mogi Mirim', '2009-07-03', 'Rua dos Potroquinhos - 123', 'Ativo'),
-(9, 'Manuela da Cunha', 'manuelacalassara@gmail.com', '19992291735', '123456789', '21477971700', 'Mogi Guaçu', '2013-12-19', 'Rua 67 - 42', 'Ativo'),
-(10, 'Fatima', 'fatimazinha@gmail.com', '19991231234', '123456789', '123456789', 'Jacarepaguá', '2026-11-13', 'Rua das Flores - 123', 'Ativo'),
-(11, 'Ana Laura', 'anaaura@gmail67.com', '1999123123', '123456789', '28837736622', 'Mogi Guaçu', '2009-10-17', 'Alto dos Ipês - 67', 'Ativo');
+(7, 'Potroquinho Rosa Calassara', 'potroquinho@email.com', '1999333888', '34567890987', '22744556799', 'Mogi Guaçu', '2009-07-03', 'Rua dos Potrocos - 81', 'Ativo'),
+(8, 'Potroquete Rosa Fais', 'potroquete@email.com', '1999123456', '1234567892', '28830738712', 'Mogi Mirim', '2009-07-03', 'Rua dos Potroquinhos - 123', 'Ativo'),
+(9, 'Manuela Souza', 'manuela@email.com', '(19) 99944-5566', '45.678.123-9', '456.789.012-34', 'Mogi Guaçu', '2010-05-10', 'Rua das Margaridas, 42', 'Ativo'),
+(10, 'Fatima', 'fatima@email.com', '19991231234', '123456789', '123456789', 'Jacarepaguá', '2026-11-13', 'Rua das Flores - 123', 'Ativo'),
+(11, 'Ana Laura', 'analaura@email.com', '1999123123', '123456789', '28837736622', 'Mogi Guaçu', '2009-10-17', 'Alto dos Ipês - 67', 'Ativo');
 
 -- --------------------------------------------------------
 
@@ -171,7 +171,7 @@ INSERT INTO `funcionario` (`codFun`, `nome`, `rg`, `email`, `telefone`, `enderec
 (1, 'Mariana Costa', '45.678.912-3', 'mariana@potrocao.com', '(19) 98811-2233', 'Rua das Palmeiras, 100', '1995-04-12', 'Atendente', 'Ativo'),
 (2, 'Rafael Mendes', '34.567.891-2', 'rafael@potrocao.com', '(19) 98822-3344', 'Rua dos Ipês, 250', '1990-08-23', 'Tosador', 'Ativo'),
 (3, 'Camila Ferreiras', '23.456.789-1', 'camila@potrocao.com', '(19) 98833-4455', 'Rua das Acácias, 80', '2026-11-13', 'Veterinário', 'Ativo'),
-(5, 'Flamengo', '2121212121', 'flamengo@gmail.com', '21992121212121', 'Rua do Maraacanã 11', '2026-11-13', 'Gerente', 'Ativo'),
+(5, 'Flamengo', '2121212121', 'flamengo@email.com', '21992121212121', 'Rua do Maraacanã 11', '2026-11-13', 'Gerente', 'Ativo'),
 (6, 'Que que tem no ovo do leão', '1234567891', 'láele@67.com', '123456789', 'Será que tem a Baleia', '2008-06-18', 'Banhista', 'Ativo');
 
 -- --------------------------------------------------------
