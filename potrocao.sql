@@ -17,15 +17,6 @@ SET time_zone = "+00:00";
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
 /*!40101 SET NAMES utf8mb4 */;
 
---
--- Banco de dados: `potrocao`
---
-
--- --------------------------------------------------------
-
---
--- Estrutura para tabela `agendamento`
---
 
 CREATE TABLE `agendamento` (
   `codAgendamento` int(11) NOT NULL,
@@ -38,9 +29,6 @@ CREATE TABLE `agendamento` (
   `codFun` int(3) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Despejando dados para a tabela `agendamento`
---
 
 INSERT INTO `agendamento` (`codAgendamento`, `data`, `horario`, `status`, `observacoes`, `codCli`, `codpet`, `codFun`) VALUES
 (1, '2026-11-12', '09:00:00', 'Confirmado', 'Banho e escovação.', 4, 1, 2),
@@ -58,11 +46,6 @@ INSERT INTO `agendamento` (`codAgendamento`, `data`, `horario`, `status`, `obser
 (13, '2026-11-14', '10:00:00', 'Confirmado', 'Vacinação', 10, 11, 5),
 (14, '2026-11-14', '09:30:00', 'Confirmado', 'njnjnjnnjnj', 11, 12, 5);
 
--- --------------------------------------------------------
-
---
--- Estrutura para tabela `agendamento_servico`
---
 
 CREATE TABLE `agendamento_servico` (
   `codigo` int(3) NOT NULL,
@@ -71,9 +54,6 @@ CREATE TABLE `agendamento_servico` (
   `precoCobrado` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Despejando dados para a tabela `agendamento_servico`
---
 
 INSERT INTO `agendamento_servico` (`codigo`, `codAgendamento`, `codServico`, `precoCobrado`) VALUES
 (1, 1, 1, 45.00),
@@ -85,11 +65,6 @@ INSERT INTO `agendamento_servico` (`codigo`, `codAgendamento`, `codServico`, `pr
 (7, 5, 6, 15.00),
 (8, 6, 7, 20.00);
 
--- --------------------------------------------------------
-
---
--- Estrutura para tabela `categoria_produto`
---
 
 CREATE TABLE `categoria_produto` (
   `codCategoria` int(11) NOT NULL,
@@ -98,9 +73,6 @@ CREATE TABLE `categoria_produto` (
   `ativo` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Despejando dados para a tabela `categoria_produto`
---
 
 INSERT INTO `categoria_produto` (`codCategoria`, `nome`, `descricao`, `ativo`) VALUES
 (1, 'Rações', 'Alimentos para cães, gatos e outros animais.', 1),
@@ -112,11 +84,6 @@ INSERT INTO `categoria_produto` (`codCategoria`, `nome`, `descricao`, `ativo`) V
 (7, 'Saúde e cuidados', 'Produtos para cuidados gerais dos animais.', 1),
 (8, 'Transporte', 'Caixas, bolsas e acessórios para transporte.', 1);
 
--- --------------------------------------------------------
-
---
--- Estrutura para tabela `cliente`
---
 
 CREATE TABLE `cliente` (
   `codCli` int(3) NOT NULL,
@@ -131,9 +98,6 @@ CREATE TABLE `cliente` (
   `status` varchar(10) NOT NULL DEFAULT 'Ativo'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Despejando dados para a tabela `cliente`
---
 
 INSERT INTO `cliente` (`codCli`, `nome`, `email`, `telefone`, `rg`, `cpf`, `cidade`, `datanasc`, `endereco`, `status`) VALUES
 (4, 'Ana Oliveira', 'ana@email.com', '(19) 99911-2233', '12345678911', '123.456.789-01', 'Mogi Guaçu', '1999-06-22', 'Rua das Flores, 120', 'Ativo'),
@@ -145,11 +109,6 @@ INSERT INTO `cliente` (`codCli`, `nome`, `email`, `telefone`, `rg`, `cpf`, `cida
 (10, 'Fatima', 'fatima@email.com', '19991231234', '123456789', '123456789', 'Jacarepaguá', '2026-11-13', 'Rua das Flores - 123', 'Ativo'),
 (11, 'Ana Laura', 'analaura@email.com', '1999123123', '123456789', '28837736622', 'Mogi Guaçu', '2009-10-17', 'Alto dos Ipês - 67', 'Ativo');
 
--- --------------------------------------------------------
-
---
--- Estrutura para tabela `funcionario`
---
 
 CREATE TABLE `funcionario` (
   `codFun` int(3) NOT NULL,
@@ -163,9 +122,6 @@ CREATE TABLE `funcionario` (
   `status` varchar(10) NOT NULL DEFAULT 'Ativo'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Despejando dados para a tabela `funcionario`
---
 
 INSERT INTO `funcionario` (`codFun`, `nome`, `rg`, `email`, `telefone`, `endereco`, `datanasc`, `cargo`, `status`) VALUES
 (1, 'Mariana Costa', '45.678.912-3', 'mariana@potrocao.com', '(19) 98811-2233', 'Rua das Palmeiras, 100', '1995-04-12', 'Atendente', 'Ativo'),
@@ -174,11 +130,6 @@ INSERT INTO `funcionario` (`codFun`, `nome`, `rg`, `email`, `telefone`, `enderec
 (5, 'Flamengo', '2121212121', 'flamengo@email.com', '21992121212121', 'Rua do Maraacanã 11', '2026-11-13', 'Gerente', 'Ativo'),
 (6, 'Que que tem no ovo do leão', '1234567891', 'láele@67.com', '123456789', 'Será que tem a Baleia', '2008-06-18', 'Banhista', 'Ativo');
 
--- --------------------------------------------------------
-
---
--- Estrutura para tabela `movimentacao_estoque`
---
 
 CREATE TABLE `movimentacao_estoque` (
   `codMovimentacao` int(11) NOT NULL,
@@ -192,9 +143,6 @@ CREATE TABLE `movimentacao_estoque` (
   `codFun` int(3) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Despejando dados para a tabela `movimentacao_estoque`
---
 
 INSERT INTO `movimentacao_estoque` (`codMovimentacao`, `codProduto`, `tipo`, `quantidade`, `estoqueAnterior`, `estoqueAtual`, `motivo`, `dataHora`, `codFun`) VALUES
 (1, 1, 'Entrada', 20, 0, 20, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL),
@@ -212,11 +160,6 @@ INSERT INTO `movimentacao_estoque` (`codMovimentacao`, `codProduto`, `tipo`, `qu
 (13, 13, 'Entrada', 3, 0, 3, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL),
 (14, 14, 'Entrada', 1, 0, 1, 'Saldo inicial (implantação do controle)', '2026-11-14 00:53:07', NULL);
 
--- --------------------------------------------------------
-
---
--- Estrutura para tabela `pet`
---
 
 CREATE TABLE `pet` (
   `codpet` int(3) NOT NULL,
@@ -227,9 +170,6 @@ CREATE TABLE `pet` (
   `status` varchar(10) NOT NULL DEFAULT 'Ativo'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Despejando dados para a tabela `pet`
---
 
 INSERT INTO `pet` (`codpet`, `nome`, `especie`, `raca`, `codCli`, `status`) VALUES
 (1, 'Mel', 'Cachorro', 'Golden Retriever', 4, 'Ativo'),
@@ -245,11 +185,6 @@ INSERT INTO `pet` (`codpet`, `nome`, `especie`, `raca`, `codCli`, `status`) VALU
 (11, 'Bebeluxuoso', 'Cachorro', 'Não sei', 10, 'Ativo'),
 (12, 'LáEle', 'Peixe', 'Não sei', 11, 'Ativo');
 
--- --------------------------------------------------------
-
---
--- Estrutura para tabela `produto`
---
 
 CREATE TABLE `produto` (
   `codProduto` int(11) NOT NULL,
@@ -261,9 +196,6 @@ CREATE TABLE `produto` (
   `ativo` tinyint(4) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Despejando dados para a tabela `produto`
---
 
 INSERT INTO `produto` (`codProduto`, `nome`, `descricao`, `preco`, `quantidadeEstoque`, `codCategoria`, `ativo`) VALUES
 (1, 'Ração Premium para Cães 10kg', 'Ração completa para cães adultos.', 129.90, 20, 1, 1),
@@ -281,11 +213,6 @@ INSERT INTO `produto` (`codProduto`, `nome`, `descricao`, `preco`, `quantidadeEs
 (13, 'esse', 'legal', 8.00, 3, 6, 0),
 (14, 'SEI LÁ MEOOO', 'LEGAL', 1.00, 1, 5, 1);
 
--- --------------------------------------------------------
-
---
--- Estrutura para tabela `servico`
---
 
 CREATE TABLE `servico` (
   `codServico` int(3) NOT NULL,
@@ -296,9 +223,6 @@ CREATE TABLE `servico` (
   `ativo` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Despejando dados para a tabela `servico`
---
 
 INSERT INTO `servico` (`codServico`, `nome`, `descricao`, `preco`, `duracao`, `ativo`) VALUES
 (1, 'Banho Pequeno Porte', 'Banho completo para cães de pequeno porte.', 45.00, 45, 1),
@@ -310,166 +234,108 @@ INSERT INTO `servico` (`codServico`, `nome`, `descricao`, `preco`, `duracao`, `a
 (7, 'Limpeza de Ouvidos', 'Higienização externa dos ouvidos do animal.', 20.00, 15, 1),
 (8, 'Escovação de Pelagem', 'Escovação para remoção de pelos soltos e nós.', 25.00, 20, 1);
 
---
--- Índices para tabelas despejadas
---
 
---
--- Índices de tabela `agendamento`
---
 ALTER TABLE `agendamento`
   ADD PRIMARY KEY (`codAgendamento`),
   ADD KEY `fk_codCliagenda` (`codCli`),
   ADD KEY `fk_codpetaenda` (`codpet`),
   ADD KEY `codFun` (`codFun`);
 
---
--- Índices de tabela `agendamento_servico`
---
+
 ALTER TABLE `agendamento_servico`
   ADD PRIMARY KEY (`codigo`),
   ADD UNIQUE KEY `UK_AGENDAMENTO_SERVICO` (`codAgendamento`,`codServico`),
   ADD KEY `FK_AS_SERVICO` (`codServico`);
 
---
--- Índices de tabela `categoria_produto`
---
+
 ALTER TABLE `categoria_produto`
   ADD PRIMARY KEY (`codCategoria`);
 
---
--- Índices de tabela `cliente`
---
+
 ALTER TABLE `cliente`
   ADD PRIMARY KEY (`codCli`);
 
---
--- Índices de tabela `funcionario`
---
+
 ALTER TABLE `funcionario`
   ADD PRIMARY KEY (`codFun`);
 
---
--- Índices de tabela `movimentacao_estoque`
---
+
 ALTER TABLE `movimentacao_estoque`
   ADD PRIMARY KEY (`codMovimentacao`),
   ADD KEY `fk_mov_produto` (`codProduto`),
   ADD KEY `fk_mov_funcionario` (`codFun`);
 
---
--- Índices de tabela `pet`
---
+
 ALTER TABLE `pet`
   ADD PRIMARY KEY (`codpet`),
   ADD KEY `fk_codCli` (`codCli`);
 
---
--- Índices de tabela `produto`
---
+
 ALTER TABLE `produto`
   ADD PRIMARY KEY (`codProduto`),
   ADD KEY `fk_codCategoria` (`codCategoria`);
 
---
--- Índices de tabela `servico`
---
+
 ALTER TABLE `servico`
   ADD PRIMARY KEY (`codServico`);
 
---
--- AUTO_INCREMENT para tabelas despejadas
---
 
---
--- AUTO_INCREMENT de tabela `agendamento`
---
 ALTER TABLE `agendamento`
   MODIFY `codAgendamento` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
---
--- AUTO_INCREMENT de tabela `agendamento_servico`
---
+
 ALTER TABLE `agendamento_servico`
   MODIFY `codigo` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
---
--- AUTO_INCREMENT de tabela `categoria_produto`
---
+
 ALTER TABLE `categoria_produto`
   MODIFY `codCategoria` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
---
--- AUTO_INCREMENT de tabela `cliente`
---
+
 ALTER TABLE `cliente`
   MODIFY `codCli` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
---
--- AUTO_INCREMENT de tabela `funcionario`
---
+
 ALTER TABLE `funcionario`
   MODIFY `codFun` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
---
--- AUTO_INCREMENT de tabela `movimentacao_estoque`
---
+
 ALTER TABLE `movimentacao_estoque`
   MODIFY `codMovimentacao` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
---
--- AUTO_INCREMENT de tabela `pet`
---
+
 ALTER TABLE `pet`
   MODIFY `codpet` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
---
--- AUTO_INCREMENT de tabela `produto`
---
+
 ALTER TABLE `produto`
   MODIFY `codProduto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
---
--- AUTO_INCREMENT de tabela `servico`
---
+
 ALTER TABLE `servico`
   MODIFY `codServico` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
---
--- Restrições para tabelas despejadas
---
 
---
--- Restrições para tabelas `agendamento`
---
 ALTER TABLE `agendamento`
   ADD CONSTRAINT `fk_codCliagenda` FOREIGN KEY (`codCli`) REFERENCES `cliente` (`codCli`),
   ADD CONSTRAINT `fk_codFunagenda` FOREIGN KEY (`codFun`) REFERENCES `funcionario` (`codFun`),
   ADD CONSTRAINT `fk_codpetaenda` FOREIGN KEY (`codpet`) REFERENCES `pet` (`codpet`);
 
---
--- Restrições para tabelas `agendamento_servico`
---
+
 ALTER TABLE `agendamento_servico`
   ADD CONSTRAINT `FK_AS_AGENDAMENTO` FOREIGN KEY (`codAgendamento`) REFERENCES `agendamento` (`codAgendamento`),
   ADD CONSTRAINT `FK_AS_SERVICO` FOREIGN KEY (`codServico`) REFERENCES `servico` (`codServico`);
 
---
--- Restrições para tabelas `movimentacao_estoque`
---
+
 ALTER TABLE `movimentacao_estoque`
   ADD CONSTRAINT `fk_mov_funcionario` FOREIGN KEY (`codFun`) REFERENCES `funcionario` (`codFun`),
   ADD CONSTRAINT `fk_mov_produto` FOREIGN KEY (`codProduto`) REFERENCES `produto` (`codProduto`);
 
---
--- Restrições para tabelas `pet`
---
+
 ALTER TABLE `pet`
   ADD CONSTRAINT `fk_codCli` FOREIGN KEY (`codCli`) REFERENCES `cliente` (`codCli`);
 
---
--- Restrições para tabelas `produto`
---
+
 ALTER TABLE `produto`
   ADD CONSTRAINT `fk_codCategoria` FOREIGN KEY (`codCategoria`) REFERENCES `categoria_produto` (`codCategoria`);
 COMMIT;
