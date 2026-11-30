@@ -4,7 +4,7 @@ Sistema desktop de gestão para pet shop, desenvolvido em C# com Windows Forms e
 
 ### Integrantes
 
-Ana Sophia e Lívia
+Ana Sophia e Lívia Fais
 
 ---
 
